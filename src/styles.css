@@ -1,0 +1,199 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --color-subj-math: var(--subj-math);
+  --color-subj-science: var(--subj-science);
+  --color-subj-english: var(--subj-english);
+  --color-subj-history: var(--subj-history);
+  --color-subj-art: var(--subj-art);
+  --color-subj-cs: var(--subj-cs);
+  --color-subj-pe: var(--subj-pe);
+  --color-subj-lab: var(--subj-lab);
+
+  --shadow-soft: 0 1px 2px 0 rgb(45 49 53 / 0.04), 0 1px 3px 0 rgb(45 49 53 / 0.06);
+  --shadow-elev: 0 4px 16px -4px rgb(45 49 53 / 0.08), 0 2px 6px -2px rgb(45 49 53 / 0.05);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.985 0.003 270);
+  --foreground: oklch(0.26 0.012 250);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.26 0.012 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.26 0.012 250);
+
+  /* Soft Indigo #5D73B3 */
+  --primary: oklch(0.58 0.09 270);
+  --primary-foreground: oklch(0.99 0 0);
+
+  /* Warm Sage Green #6B8E7E */
+  --secondary: oklch(0.62 0.04 160);
+  --secondary-foreground: oklch(0.99 0 0);
+
+  --muted: oklch(0.96 0.005 270);
+  --muted-foreground: oklch(0.5 0.015 260);
+
+  /* Coral Peach #FF8B6A */
+  --accent: oklch(0.76 0.14 35);
+  --accent-foreground: oklch(0.2 0.02 30);
+
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: oklch(0.66 0.13 155);
+  --warning: oklch(0.78 0.14 75);
+  --info: oklch(0.65 0.11 240);
+
+  --border: oklch(0.92 0.006 260);
+  --input: oklch(0.92 0.006 260);
+  --ring: oklch(0.58 0.09 270);
+
+  --sidebar: oklch(0.99 0.003 270);
+  --sidebar-foreground: oklch(0.32 0.012 250);
+  --sidebar-primary: oklch(0.58 0.09 270);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.012 270);
+  --sidebar-accent-foreground: oklch(0.3 0.02 270);
+  --sidebar-border: oklch(0.92 0.006 260);
+  --sidebar-ring: oklch(0.58 0.09 270);
+
+  /* Pastel subject palette */
+  --subj-math: oklch(0.92 0.05 270);
+  --subj-science: oklch(0.92 0.05 160);
+  --subj-english: oklch(0.94 0.06 35);
+  --subj-history: oklch(0.92 0.05 75);
+  --subj-art: oklch(0.92 0.06 350);
+  --subj-cs: oklch(0.92 0.05 240);
+  --subj-pe: oklch(0.93 0.05 130);
+  --subj-lab: oklch(0.93 0.05 200);
+}
+
+.dark {
+  --background: oklch(0.22 0.008 250);
+  --foreground: oklch(0.9 0.005 250);
+
+  --card: oklch(0.26 0.01 250);
+  --card-foreground: oklch(0.9 0.005 250);
+  --popover: oklch(0.26 0.01 250);
+  --popover-foreground: oklch(0.9 0.005 250);
+
+  --primary: oklch(0.66 0.1 270);
+  --primary-foreground: oklch(0.15 0.01 260);
+
+  --secondary: oklch(0.55 0.05 160);
+  --secondary-foreground: oklch(0.98 0 0);
+
+  --muted: oklch(0.3 0.01 250);
+  --muted-foreground: oklch(0.68 0.012 250);
+
+  --accent: oklch(0.74 0.13 35);
+  --accent-foreground: oklch(0.18 0.02 30);
+
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: oklch(0.68 0.13 155);
+  --warning: oklch(0.78 0.14 75);
+  --info: oklch(0.7 0.12 240);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.66 0.1 270);
+
+  --sidebar: oklch(0.24 0.01 250);
+  --sidebar-foreground: oklch(0.88 0.005 250);
+  --sidebar-primary: oklch(0.66 0.1 270);
+  --sidebar-primary-foreground: oklch(0.15 0.01 260);
+  --sidebar-accent: oklch(0.3 0.01 250);
+  --sidebar-accent-foreground: oklch(0.92 0.005 250);
+  --sidebar-border: oklch(1 0 0 / 8%);
+  --sidebar-ring: oklch(0.66 0.1 270);
+
+  --subj-math: oklch(0.4 0.07 270);
+  --subj-science: oklch(0.4 0.06 160);
+  --subj-english: oklch(0.42 0.08 35);
+  --subj-history: oklch(0.42 0.07 75);
+  --subj-art: oklch(0.4 0.08 350);
+  --subj-cs: oklch(0.4 0.07 240);
+  --subj-pe: oklch(0.4 0.07 130);
+  --subj-lab: oklch(0.4 0.06 200);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+}
+
+@layer utilities {
+  .surface-card {
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+  }
+  .surface-card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .surface-card-hover:hover {
+    box-shadow: var(--shadow-elev);
+    transform: translateY(-1px);
+    border-color: color-mix(in oklab, var(--primary) 25%, var(--border));
+  }
+}
