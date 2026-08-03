@@ -1,0 +1,77 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  Admin
+  Faculty
+  Student
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  password     String
+  role         Role
+  initials     String
+  organization String   @default("Greenwood College")
+  faculty      Faculty?
+}
+
+model Faculty {
+  id           String   @id @default(uuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id])
+  name         String
+  email        String   @unique
+  department   String
+  weeklyLoad   Int      @default(0)
+  maxLoad      Int
+  availability Float    @default(1.0)
+  initials     String
+  subjects     Subject[]
+}
+
+model Subject {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  name        String
+  key         String
+  weeklyHours Int
+  department  String
+  faculty     Faculty[]
+}
+
+model Classroom {
+  id          String   @id @default(uuid())
+  name        String
+  capacity    Int
+  type        String // "lecture" | "lab" | "seminar"
+  building    String
+  utilization Float    @default(0.0)
+}
+
+model TimeSlot {
+  id       String   @id @default(uuid())
+  start    String
+  end      String
+  isBreak  Boolean  @default(false)
+  entries  ScheduleEntry[]
+}
+
+model ScheduleEntry {
+  id           String   @id @default(uuid())
+  day          String
+  slotId       String
+  slot         TimeSlot @relation(fields: [slotId], references: [id])
+  subjectId    String
+  facultyId    String
+  classroomId  String
+  classGroupId String
+}
